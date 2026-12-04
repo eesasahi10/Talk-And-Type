@@ -1,12 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talk&Type - Realtime Voice to PC</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
 <style>
     :root {
         --bg-color: #0f172a; --text-color: white; --text-muted: #cbd5e1;
@@ -24,18 +26,31 @@
         --digit-bg: #f1f5f9;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-    body { background-color: var(--bg-color); color: var(--text-color); transition: 0.4s ease; padding-top: 80px; }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: 0.4s ease;
+        padding-top: 80px;
+    }
 
     @keyframes myanimationfade {
-        0%   {opacity: 0; }
-        50%  {opacity: 0.5; }
-        100% {opacity: 1; }
+        0% { opacity: 0; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
     }
+
     .animation {
         animation: myanimationfade 1s ease-in-out forwards;
         display: contents;
     }
+
     .navbar {
         display: flex !important;
         flex-direction: row !important;
@@ -51,151 +66,423 @@
         z-index: 1000;
     }
 
-    .logo { font-size: 28px; font-weight: bold; color: #38bdf8; margin: 0; text-decoration: none; }
-    .nav-pills { display: flex !important; list-style: none; gap: 30px; margin: 0; padding: 0; }
-    .nav-link { color: #38bdf8 !important; text-decoration: none; font-size: 18px; font-weight: 500; }
+    .logo {
+        font-size: 28px;
+        font-weight: bold;
+        color: #38bdf8;
+        margin: 0;
+        text-decoration: none;
+    }
 
-    .hero { min-height: 90vh; display: flex; justify-content: space-between; align-items: center; padding: 0 10%; }
-    .hero-text { max-width: 45%; }
-    .hero h2 { font-size: 50px; margin-bottom: 20px; }
-    
+    .nav-pills {
+        display: flex !important;
+        list-style: none;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-link {
+        color: #38bdf8 !important;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .hero {
+        min-height: 90vh;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 10%;
+    }
+
+    .hero-text {
+        max-width: 45%;
+    }
+
+    .hero h2 {
+        font-size: 50px;
+        margin-bottom: 20px;
+    }
+
     .connection-card {
-        background-color: var(--card-bg); 
+        background-color: var(--card-bg);
         border: 1px solid var(--primary-color);
-        border-radius: 15px; 
-        padding: 30px; 
-        width: 45%; 
+        border-radius: 15px;
+        padding: 30px;
+        width: 45%;
         max-width: 500px;
-        box-shadow: 0px 15px 40px rgba(56, 189, 248, 0.2); 
+        box-shadow: 0px 15px 40px rgba(56, 189, 248, 0.2);
         backdrop-filter: blur(10px);
     }
 
-    .code-display { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+    .code-display {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 20px 0;
+    }
+
     .digit {
-        background-color: var(--digit-bg); 
+        background-color: var(--digit-bg);
         color: var(--primary-color);
-        font-size: 32px; 
-        font-weight: bold; 
-        width: 45px; 
+        font-size: 32px;
+        font-weight: bold;
+        width: 45px;
         height: 60px;
-        display: flex; 
-        justify-content: center; 
+        display: flex;
+        justify-content: center;
         align-items: center;
-        border-radius: 8px; 
+        border-radius: 8px;
         border: 1px solid var(--box-border);
     }
 
-    .btn-small { background: transparent; color: var(--text-muted); border: 1px solid var(--box-border); padding: 10px; cursor: pointer; border-radius: 5px; }
-    .btn-main { background-color: #007bff; color: white; padding: 15px 25px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-decoration: none; }
-    .typed-text { color: var(--primary-color); border-right: 3px solid var(--primary-color); }
-</style>
+    .btn-small {
+        background: transparent;
+        color: var(--text-muted);
+        border: 1px solid var(--box-border);
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
 
+    .btn-main {
+        display: inline-block;
+        background-color: #007bff;
+        color: white;
+        padding: 15px 25px;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .btn-main:hover {
+        background-color: #0284c7;
+        color: white;
+    }
+
+    .typed-text {
+        color: var(--primary-color);
+        border-right: 3px solid var(--primary-color);
+    }
+
+    @media (max-width: 900px) {
+        .hero {
+            flex-direction: column;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px 5%;
+        }
+
+        .hero-text,
+        .connection-card {
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+        }
+
+        .navbar {
+            padding: 10px 15px !important;
+            gap: 15px !important;
+        }
+
+        .nav-pills {
+            gap: 10px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+        }
+    }
+</style>
 </head>
+
 <body class="dark-mode">
 
     <nav class="navbar animation">
         <h1 class="logo">Talk<span style="color:white;">&</span>Type</h1>
+
         <ul class="nav nav-pills">
-            <li class="nav-item"><a class="nav-link" href="https://talkandtypeapp.com">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="https://eesasahi10.github.io/Talk-and-Type-Instructions/">Instructions</a></li>
-            <li class="nav-item"><a class="nav-link" href="https://eesasahi10.github.io/Talk-And-Type-Complaint-Section/">File Complaint</a></li>
+            <li class="nav-item">
+                <a class="nav-link" href="https://talkandtypeapp.com">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="https://eesasahi10.github.io/Talk-and-Type-Instructions/">Instructions</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="https://eesasahi.github.io/Talk-And-Type-Complaint-Section/">File Complaint</a>
+            </li>
         </ul>
     </nav>
 
     <section class="hero">
+
         <div class="hero-text">
-            <h2>Your Voice. Your PC.<br><span class="typed-text" id="typewriter"></span></h2>
+            <h2>
+                Your Voice. Your PC.<br>
+                <span class="typed-text" id="typewriter"></span>
+            </h2>
+
             <p>Instant speech-to-text pairing using a 7-digit secure code.</p>
         </div>
-        
+
         <div class="connection-card">
-            <h3><i class="fa-solid fa-desktop"></i> PC Ready</h3>
+
+            <h3>
+                <i class="fa-solid fa-desktop"></i> PC Ready
+            </h3>
+
             <div class="code-display" id="room-code">
-                <span class="digit">-</span><span class="digit">-</span><span class="digit">-</span>
-                <span class="digit">-</span><span class="digit">-</span><span class="digit">-</span><span class="digit">-</span>
+                <span class="digit">-</span>
+                <span class="digit">-</span>
+                <span class="digit">-</span>
+                <span class="digit">-</span>
+                <span class="digit">-</span>
+                <span class="digit">-</span>
+                <span class="digit">-</span>
             </div>
-            
-            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px;">
+
+            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:20px;">
+
                 <button id="refresh-code-btn" class="btn-small">
-                    <i class="fa-solid fa-rotate-right"></i> Generate New Code
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Generate New Code
                 </button>
-                <a href="/static/reciever1.exe" class="btn-main">
-                    📥 Download Desktop App
+
+                <a href="https://apps.microsoft.com/detail/9PL05959QCRZ" class="btn-main">
+                    <i class="fa-brands fa-windows"></i>
+                    Download Desktop App
                 </a>
+
                 <a href="static/TalkAndType-FINAL.zip" class="btn-main">
-                    📥 Download MacOS App
+                    <i class="fa-brands fa-apple"></i>
+                    Download MacOS App
                 </a>
+		
+
+		<p6>Windows only: The Start and Stop controls are currently available only on Windows computers. Other operating systems are not yet supported by these controls.</p6>
+                <button id="connect-pc-btn" class="btn-main">
+                    <i class="fa-solid fa-link"></i>
+                    Connect to Computer
+                </button>
+
+                <button id="stop-pc-btn" class="btn-small">
+                    <i class="fa-solid fa-stop"></i>
+                    Stop Receiver
+                </button>
+
             </div>
-            <div id="connection-status" style="text-align: center; margin-top: 15px; font-size: 14px; color: var(--text-muted);"></div>
+
+            <div
+                id="connection-status"
+                style="text-align:center; margin-top:15px; font-size:14px; color:var(--text-muted);">
+            </div>
+
         </div>
     </section>
 
-    <script>
-        let currentCode = "";
+<script>
 
-        // 1. Fetch Code from Server
-        async function getCode() {
-            try {
-                const response = await fetch('/generate_code');
-                const data = await response.json();
-                currentCode = data.code;
+    let currentCode = "";
 
-                const digits = document.querySelectorAll('.digit');
-                for(let i=0; i<7; i++) {
-                    digits[i].innerText = currentCode[i] || "-";
-                }
-                console.log("Connected! Code:", currentCode);
-            } catch(e) { 
-                console.log("Python server (main.py) is not running."); 
+    // 1. Generate a pairing code
+    async function getCode() {
+
+        try {
+
+            const response = await fetch('/generate_code');
+
+            if (!response.ok) {
+                throw new Error("Server error");
             }
-        }
 
-        // 2. Check for Voice Text from Phone
-        async function checkMailbox() {
-            if(!currentCode) return;
-            try {
-                const response = await fetch(`/get_text?code=${currentCode}`);
-                const data = await response.json();
-                if(data.text) {
-                    const status = document.getElementById('connection-status');
-                    status.innerText = "Received: " + data.text;
-                    status.style.color = "#38bdf8";
-                }
-            } catch(e) {}
-        }
+            const data = await response.json();
 
-        // 3. Typewriter Effect
-        const words = ["Instant Typing.", "Zero Lag.", "Voice to Keys.", "Wireless Control."];
-        let wIdx = 0, cIdx = 0;
-        
-        function typeEffect() {
-            const target = document.getElementById("typewriter");
-            if (!target) return;
-            if (cIdx < words[wIdx].length) {
-                target.textContent += words[wIdx].charAt(cIdx++);
-                setTimeout(typeEffect, 100);
-            } else { setTimeout(eraseEffect, 2000); }
-        }
+            currentCode = String(data.code || "");
 
-        function eraseEffect() {
-            const target = document.getElementById("typewriter");
-            if (cIdx > 0) {
-                target.textContent = words[wIdx].substring(0, --cIdx);
-                setTimeout(eraseEffect, 50);
-            } else { 
-                wIdx = (wIdx + 1) % words.length; 
-                setTimeout(typeEffect, 500); 
+            if (!/^\d{7}$/.test(currentCode)) {
+                throw new Error("Invalid pairing code");
             }
+
+            const digits = document.querySelectorAll('.digit');
+
+            for (let i = 0; i < 7; i++) {
+                digits[i].innerText = currentCode[i];
+            }
+
+            document.getElementById('connection-status').innerText =
+                "Pairing code generated. Ready to connect.";
+
+            console.log("Pairing code generated.");
+
+        } catch (e) {
+
+            currentCode = "";
+
+            document.getElementById('connection-status').innerText =
+                "Unable to generate a pairing code. Please try again.";
+
+            console.error("Code generation failed:", e);
+
+        }
+    }
+
+
+    // 2. Connect to the Windows receiver
+    function connectToComputer() {
+
+        const status = document.getElementById('connection-status');
+
+        if (!currentCode || !/^\d{7}$/.test(currentCode)) {
+
+            status.innerText =
+                "Please generate a pairing code first.";
+
+            return;
         }
 
-        // 4. Start Everything
-        window.onload = () => {
-            getCode();
-            typeEffect();
-            setInterval(checkMailbox, 1000); 
+        status.innerText = "Opening Talk & Type...";
 
-            document.getElementById('refresh-code-btn').onclick = getCode;
+        const appLink = document.createElement('a');
+
+        appLink.href =
+            `talkandtype://start?code=${encodeURIComponent(currentCode)}`;
+
+        document.body.appendChild(appLink);
+        appLink.click();
+        appLink.remove();
+
+        status.innerText =
+            "Talk & Type launch requested. If Windows asks, allow it to open.";
+    }
+
+
+    // 3. Stop the Windows receiver
+    function stopComputerReceiver() {
+
+        const status = document.getElementById('connection-status');
+
+        const appLink = document.createElement('a');
+
+        appLink.href = "talkandtype://stop";
+
+        document.body.appendChild(appLink);
+        appLink.click();
+        appLink.remove();
+
+        status.innerText = "Stop request sent to Talk & Type.";
+    }
+
+
+    // 4. Check for voice text from the phone
+    async function checkMailbox() {
+
+        if (!currentCode) return;
+
+        try {
+
+            const response = await fetch(
+                `/get_text?code=${encodeURIComponent(currentCode)}`
+            );
+
+            const data = await response.json();
+
+            if (data.text) {
+
+                const status = document.getElementById('connection-status');
+
+                status.innerText = "Received: " + data.text;
+                status.style.color = "#38bdf8";
+
+            }
+
+        } catch (e) {
+
+            console.error("Mailbox check failed:", e);
+
         }
-    </script>
+    }
+
+
+    // 5. Typewriter effect
+    const words = [
+        "Instant Typing.",
+        "Zero Lag.",
+        "Voice to Keys.",
+        "Wireless Control."
+    ];
+
+    let wIdx = 0;
+    let cIdx = 0;
+
+    function typeEffect() {
+
+        const target = document.getElementById("typewriter");
+
+        if (!target) return;
+
+        if (cIdx < words[wIdx].length) {
+
+            target.textContent += words[wIdx].charAt(cIdx++);
+
+            setTimeout(typeEffect, 100);
+
+        } else {
+
+            setTimeout(eraseEffect, 2000);
+
+        }
+    }
+
+
+    function eraseEffect() {
+
+        const target = document.getElementById("typewriter");
+
+        if (cIdx > 0) {
+
+            target.textContent = words[wIdx].substring(0, --cIdx);
+
+            setTimeout(eraseEffect, 50);
+
+        } else {
+
+            wIdx = (wIdx + 1) % words.length;
+
+            setTimeout(typeEffect, 500);
+
+        }
+    }
+
+
+    // 6. Start everything
+    window.onload = () => {
+
+        getCode();
+
+        typeEffect();
+
+        setInterval(checkMailbox, 1000);
+
+        document.getElementById('refresh-code-btn').onclick = getCode;
+
+        document.getElementById('connect-pc-btn').onclick =
+            connectToComputer;
+
+        document.getElementById('stop-pc-btn').onclick =
+            stopComputerReceiver;
+
+    };
+
+</script>
+
 </body>
 </html>
